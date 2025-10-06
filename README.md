@@ -18,7 +18,7 @@ A production-ready solution for analyzing automated traffic counter data with co
 
 ### Installation
 
-\`\`\`bash
+```bash
 # Clone repository
 git clone git@github.com:jainmohit/TrafficCounterAnalysis.git
 cd TrafficCounterAnalysis
@@ -32,11 +32,11 @@ make install
 
 # Run with sample data
 make run
-\`\`\`
+```
 
 ## Project Structure
 
-\`\`\`
+```
 .
 ├── src/
 │   ├── services/              # Service layer
@@ -59,7 +59,7 @@ make run
 ├── requirements.txt          # Python dependencies
 ├── Makefile                  # Build automation
 └── README.md                 # This file
-\`\`\`
+```
 
 ## Usage
 
@@ -67,7 +67,7 @@ make run
 
 Analyze a traffic data file:
 
-\`\`\`bash
+```bash
 # Using Make
 make run
 
@@ -76,11 +76,11 @@ python -m src.cli sample_data.txt
 
 # Analyze custom file
 python -m src.cli path/to/your/data.txt
-\`\`\`
+```
 
 ### Output Example
 
-\`\`\`
+```
 ============================================================
 TRAFFIC ANALYSIS RESULTS
 ============================================================
@@ -107,20 +107,20 @@ Least busy 1.5 hour period:
 2021-12-05T14:30:00 11
 
 ============================================================
-\`\`\`
+```
 
 ## Testing
 
 ### Run Tests
 
-\`\`\`bash
+```bash
 # Run all tests
 make test
 
 # Run with coverage
 make test-coverage
 
-\`\`\`
+```
 
 ### Test Coverage
 
@@ -137,7 +137,7 @@ Coverage report is generated in `htmlcov/index.html`
 
 Create a `.env` file for custom configuration:
 
-\`\`\`bash
+```bash
 # Application
 APP_NAME=Traffic Counter Analysis
 ENVIRONMENT=development
@@ -149,7 +149,7 @@ LOG_FILE=logs/app.log
 # File Processing
 DEFAULT_INPUT_FILE=sample_data.txt
 MAX_FILE_SIZE=10485760
-\`\`\`
+```
 
 Available configuration:
 
@@ -164,13 +164,13 @@ Available configuration:
 
 ### Logging Configuration
 
-\`\`\`bash
+```bash
 # Set log level
 export LOG_LEVEL=DEBUG
 
 # Run with custom log level
 LOG_LEVEL=DEBUG python -m src.cli sample_data.txt
-\`\`\`
+```
 
 Available levels: `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`
 
@@ -184,7 +184,7 @@ Logs are written to:
 
 ### Setup Development Environment
 
-\`\`\`bash
+```bash
 # Install development dependencies
 make install-dev
 
@@ -196,11 +196,11 @@ make format
 
 # Run linters
 make lint
-\`\`\`
+```
 
 ### Code Quality Tools
 
-\`\`\`bash
+```bash
 # Format code with black and isort
 make format
 
@@ -209,7 +209,7 @@ make lint
 
 # Run all quality checks
 make format && make lint && make test
-\`\`\`
+```
 
 ### Development Workflow
 
@@ -224,7 +224,7 @@ make format && make lint && make test
 
 ### Layered Architecture
 
-\`\`\`
+```
 ┌─────────────────────────────────────┐
 │       CLI Layer (User Interface)    │  Command-line interface
 ├─────────────────────────────────────┤
@@ -234,23 +234,23 @@ make format && make lint && make test
 ├─────────────────────────────────────┤
 │    Config Layer (Configuration)     │  Settings, Logging
 └─────────────────────────────────────┘
-\`\`\`
+```
 
 
 ## Input File Format
 
 The input file should contain one record per line:
 
-\`\`\`
+```
 <ISO-8601-timestamp> <car-count>
-\`\`\`
+```
 
 Example:
-\`\`\`
+```
 2021-12-01T05:00:00 5
 2021-12-01T05:30:00 12
 2021-12-01T06:00:00 14
-\`\`\`
+```
 
 Rules:
 - Timestamp: ISO 8601 format (`yyyy-mm-ddThh:mm:ss`)
@@ -262,13 +262,13 @@ Rules:
 
 ### Exception Hierarchy
 
-\`\`\`
+```
 Exception
 └── TrafficAnalysisError
     ├── ValidationError
     ├── InsufficientDataError
     └── FileProcessingError
-\`\`\`
+```
 
 ### Error Messages
 
@@ -283,29 +283,25 @@ All errors include:
 - See `requirements.txt` for Python dependencies
 
 
-# Check coverage
-make test-coverage
-\`\`\`
-
 ### File Not Found
 
-\`\`\`bash
+```bash
 # Check file path
 ls -la sample_data.txt
 
 # Use absolute path
 python -m src.cli /absolute/path/to/data.txt
-\`\`\`
+```
 
 ### Log Files
 
-\`\`\`bash
+```bash
 # Check logs directory
 mkdir -p logs
 
 # View recent logs
 tail -f logs/app.log
-\`\`\`
+```
 
 ## Support
 
